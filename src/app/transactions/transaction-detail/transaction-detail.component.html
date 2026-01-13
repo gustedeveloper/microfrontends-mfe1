@@ -1,14 +1,35 @@
-<main>
+<main class="transaction-detail">
   <a routerLink="/transactions/list" class="back-link">← Volver al listado</a>
   <header>
     <h2>Detalle de la Operación</h2>
   </header>
-  <section>
-    <p><strong>Fecha:</strong> {{ transaction.date | date : "dd/MM/yyyy" }}</p>
-    <p><strong>Concepto:</strong> {{ transaction.concept }}</p>
-    <p><strong>Remitente:</strong> {{ transaction.remitter }}</p>
-    <p><strong>Importe:</strong> {{ transaction.amount | currency : "EUR" }}</p>
-    <p><strong>Estado:</strong> {{ transaction.status }}</p>
-    <p><strong>Destino:</strong> {{ transaction.destination }}</p>
+  <section class="detail-container">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+      <ng-container matColumnDef="label">
+        <th mat-header-cell *matHeaderCellDef>Campo</th>
+        <td class="label-cell" mat-cell *matCellDef="let row">
+          {{ row.label }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="value">
+        <th mat-header-cell *matHeaderCellDef>Valor</th>
+        <td mat-cell *matCellDef="let row">
+          <ng-container [ngSwitch]="row.type">
+            <span *ngSwitchCase="'currency'">{{
+              row.value | currency : "EUR"
+            }}</span>
+
+            <span *ngSwitchCase="'date'">
+              {{ row.value | date : "fullDate" }}</span
+            >
+
+            <span *ngSwitchCase="'text'">{{ row.value }}</span>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
   </section>
 </main>

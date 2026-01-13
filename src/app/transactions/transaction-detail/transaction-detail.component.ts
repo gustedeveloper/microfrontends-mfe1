@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute } from '@angular/router';
-import { Transaction } from 'src/app/core/model';
+import { mapTransactionToRows } from 'src/app/core/helpers/transaction.mapper';
+import { DetailRow } from 'src/app/core/model';
 import { TransactionService } from 'src/app/core/services/transaction.service';
 
 @Component({
@@ -9,15 +11,8 @@ import { TransactionService } from 'src/app/core/services/transaction.service';
   styleUrls: ['./transaction-detail.component.css'],
 })
 export class TransactionDetailComponent implements OnInit {
-  transaction: Transaction = {
-    id: '',
-    date: '',
-    concept: '',
-    remitter: '',
-    amount: '0',
-    status: 'Pending',
-    destination: 'Cuenta principal',
-  };
+  dataSource = new MatTableDataSource<DetailRow>([]);
+  displayedColumns: string[] = ['label', 'value'];
 
   constructor(
     private route: ActivatedRoute,
@@ -31,8 +26,11 @@ export class TransactionDetailComponent implements OnInit {
       if (transactionId) {
         this.transactionService
           .getTransactionById(transactionId)
-          .subscribe((transaction) => {
-            this.transaction = transaction;
+          .subscribe((t) => {
+            if (t) {
+              const rows = mapTransactionToRows(t);
+              this.dataSource.data = rows;
+            }
           });
       }
     });

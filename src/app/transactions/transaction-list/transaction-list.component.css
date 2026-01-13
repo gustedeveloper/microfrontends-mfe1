@@ -8,15 +8,19 @@
 }
 
 .table-container {
-  margin: 20px;
-  background-color: #dad7cd;
+  margin-top: 20px;
+  background-color: #f5f5f5;
   border-radius: 10px;
   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-  padding: 10px 20px;
 }
 
 th {
   font-weight: bold;
+}
+
+td,
+th {
+  padding: 15px 30px;
 }
 
 .clickable-row {
@@ -24,5 +28,13 @@ th {
 }
 
 .clickable-row:hover {
-  background-color: #c8c6b8;
+  background-color: #eae6e6;
+}
+
+tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+
+tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
 }
