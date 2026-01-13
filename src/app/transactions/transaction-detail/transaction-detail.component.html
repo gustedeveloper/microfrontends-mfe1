@@ -1,0 +1,14 @@
+<main>
+  <a routerLink="/transactions/list" class="back-link">← Volver al listado</a>
+  <header>
+    <h2>Detalle de la Operación</h2>
+  </header>
+  <section>
+    <p><strong>Fecha:</strong> {{ transaction.date | date : "dd/MM/yyyy" }}</p>
+    <p><strong>Concepto:</strong> {{ transaction.concept }}</p>
+    <p><strong>Remitente:</strong> {{ transaction.remitter }}</p>
+    <p><strong>Importe:</strong> {{ transaction.amount | currency : "EUR" }}</p>
+    <p><strong>Estado:</strong> {{ transaction.status }}</p>
+    <p><strong>Destino:</strong> {{ transaction.destination }}</p>
+  </section>
+</main>
