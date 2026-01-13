@@ -10,7 +10,7 @@ export interface Transaction {
 
 export const mockTransactions: Transaction[] = [
   {
-    id: '0',
+    id: '011',
     date: '2024-01-01',
     concept: 'Nómina',
     remitter: 'NTT Data',
@@ -19,7 +19,7 @@ export const mockTransactions: Transaction[] = [
     destination: 'Cuenta principal',
   },
   {
-    id: '1',
+    id: '012',
     date: '2024-01-15',
     concept: 'Pago de servicios',
     remitter: 'Empresa XYZ',
@@ -28,7 +28,7 @@ export const mockTransactions: Transaction[] = [
     destination: 'Cuenta principal',
   },
   {
-    id: '2',
+    id: '013',
     date: '2024-01-20',
     concept: 'Ahorro septiembre',
     remitter: 'Banco XYZ',
@@ -37,7 +37,7 @@ export const mockTransactions: Transaction[] = [
     destination: 'Cuenta ahorro',
   },
   {
-    id: '3',
+    id: '014',
     date: '2024-02-05',
     concept: 'Compra Mercadona',
     remitter: 'Mercadona',
@@ -46,7 +46,7 @@ export const mockTransactions: Transaction[] = [
     destination: 'Cuenta principal',
   },
   {
-    id: '4',
+    id: '015',
     date: '2024-02-10',
     concept: 'Pago TV',
     remitter: 'Banco XYZ',
@@ -55,7 +55,7 @@ export const mockTransactions: Transaction[] = [
     destination: 'Tarjeta crédito',
   },
   {
-    id: '5',
+    id: '016',
     date: '2024-02-15',
     concept: 'Préstamo coche',
     remitter: 'Banco ABC',
@@ -64,3 +64,9 @@ export const mockTransactions: Transaction[] = [
     destination: 'Cuenta principal',
   },
 ];
+
+export interface DetailRow {
+  label: string;
+  value: string | number;
+  type?: 'text' | 'currency' | 'date';
+}
