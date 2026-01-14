@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { SharedLibService, Transaction } from '@shared-lib';
-
+import { BalanceService, Transaction } from '@shared-lib';
 import { TransactionService } from 'src/app/core/services/transaction.service';
 
 @Component({
@@ -21,12 +20,14 @@ export class TransactionListComponent implements OnInit {
 
   constructor(
     private transactionService: TransactionService,
-    private sharedLibService: SharedLibService
+    private balanceService: BalanceService
   ) {}
 
   ngOnInit(): void {
     this.transactionService.getTransactions().subscribe((data) => {
       this.dataSource = data;
+
+      this.balanceService.updateBalance(data);
     });
   }
 }
