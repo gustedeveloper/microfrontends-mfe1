@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute } from '@angular/router';
+import { DetailRow } from '@shared-lib';
 import { mapTransactionToRows } from 'src/app/core/helpers/transaction.mapper';
-import { DetailRow } from 'src/app/core/model';
 import { TransactionService } from 'src/app/core/services/transaction.service';
 
 @Component({

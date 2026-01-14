@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { SharedLibService } from 'shared-lib';
-import { Transaction } from 'src/app/core/model';
+import { SharedLibService, Transaction } from '@shared-lib';
+
 import { TransactionService } from 'src/app/core/services/transaction.service';
 
 @Component({

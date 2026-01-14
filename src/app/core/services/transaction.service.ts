@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { mockTransactions, Transaction } from '../model';
+import { mockTransactions, Transaction } from '@shared-lib';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({

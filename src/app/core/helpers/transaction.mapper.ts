@@ -1,4 +1,4 @@
-import { DetailRow, Transaction } from '../model';
+import { Transaction, DetailRow } from '@shared-lib';
 
 export const mapTransactionToRows = (t: Transaction): DetailRow[] => {
   if (!t) return [];
