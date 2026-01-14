@@ -17,7 +17,6 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [
     CommonModule,
     TransactionsRoutingModule,
-
     MatTableModule,
     MatIconModule,
     MatButtonModule,

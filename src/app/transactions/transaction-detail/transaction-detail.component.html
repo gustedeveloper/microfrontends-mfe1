@@ -31,5 +31,15 @@
 
       <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
     </table>
+
+    <div class="actions" *ngIf="isPending()">
+      <button
+        mat-raised-button
+        (click)="confirmTransfer()"
+        class="confirm-button"
+      >
+        ✓ Confirmar Transferencia
+      </button>
+    </div>
   </section>
 </main>
