@@ -13,7 +13,7 @@ const routes: Routes = [
     path: 'detail/:id',
     component: TransactionDetailComponent,
   },
-  { path: 'error', component: TransactionErrorComponent },
+  { path: '**', component: TransactionErrorComponent },
 ];
 
 @NgModule({

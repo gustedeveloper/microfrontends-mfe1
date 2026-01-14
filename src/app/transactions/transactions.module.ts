@@ -5,6 +5,8 @@ import { TransactionListComponent } from './transaction-list/transaction-list.co
 import { TransactionDetailComponent } from './transaction-detail/transaction-detail.component';
 import { TransactionErrorComponent } from './transaction-error/transaction-error.component';
 import { MatTableModule } from '@angular/material/table';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @NgModule({
   declarations: [
@@ -12,7 +14,14 @@ import { MatTableModule } from '@angular/material/table';
     TransactionDetailComponent,
     TransactionErrorComponent,
   ],
-  imports: [CommonModule, TransactionsRoutingModule, MatTableModule],
+  imports: [
+    CommonModule,
+    TransactionsRoutingModule,
+
+    MatTableModule,
+    MatIconModule,
+    MatButtonModule,
+  ],
   providers: [],
 })
 export class TransactionsModule {}

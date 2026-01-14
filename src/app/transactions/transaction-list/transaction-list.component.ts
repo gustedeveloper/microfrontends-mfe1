@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
+import { LibrarySharedService } from 'library-shared';
 import { Transaction } from 'src/app/core/model';
 import { TransactionService } from 'src/app/core/services/transaction.service';
 
@@ -19,7 +19,10 @@ export class TransactionListComponent implements OnInit {
     'status',
   ];
 
-  constructor(private transactionService: TransactionService) {}
+  constructor(
+    private transactionService: TransactionService,
+    private libraryService: LibrarySharedService
+  ) {}
 
   ngOnInit(): void {
     this.transactionService.getTransactions().subscribe((data) => {
