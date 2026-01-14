@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LibrarySharedService } from 'library-shared';
+import { SharedLibService } from 'shared-lib';
 import { Transaction } from 'src/app/core/model';
 import { TransactionService } from 'src/app/core/services/transaction.service';
 
@@ -21,7 +21,7 @@ export class TransactionListComponent implements OnInit {
 
   constructor(
     private transactionService: TransactionService,
-    private libraryService: LibrarySharedService
+    private sharedLibService: SharedLibService
   ) {}
 
   ngOnInit(): void {
