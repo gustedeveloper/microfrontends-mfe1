@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableDataSource } from '@angular/material/table';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BalanceService, DetailRow, Transaction } from '@shared-lib';
 import { mapTransactionToRows } from 'src/app/core/helpers/transaction.mapper';
 import { TransactionService } from 'src/app/core/services/transaction.service';
@@ -20,7 +19,6 @@ export class TransactionDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private transactionService: TransactionService,
     private balanceService: BalanceService,
-    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -28,16 +26,21 @@ export class TransactionDetailComponent implements OnInit {
       const transactionId = params.get('id');
 
       if (transactionId) {
-        this.transactionService
-          .getTransactionById(transactionId)
-          .subscribe((t) => {
-            if (t) {
-              this.currentTransaction = t;
-              const rows = mapTransactionToRows(t);
-              this.dataSource.data = rows;
-            }
-          });
+        this.loadTransaction(transactionId);
       }
+    });
+  }
+
+  loadTransaction(id: string): void {
+    this.transactionService.getTransactionById(id).subscribe({
+      next: (transaction) => {
+        this.currentTransaction = transaction;
+        const rows = mapTransactionToRows(transaction);
+        this.dataSource.data = rows;
+      },
+      error: (err) => {
+        console.log('Error loading transaction', err);
+      },
     });
   }
 
@@ -48,20 +51,50 @@ export class TransactionDetailComponent implements OnInit {
   confirmTransfer(): void {
     if (!this.currentTransaction) return;
 
-    const event = new CustomEvent('transferConfirmed', {
-      detail: {
-        concept: this.currentTransaction.concept,
-      },
-      bubbles: true,
-      composed: true,
-    });
+    // Update back
+    this.transactionService
+      .updateTransaction(this.currentTransaction.id, {
+        status: 'Processed',
+      })
+      .subscribe({
+        next: (response) => {
+          // Update local state
+          this.currentTransaction = response.transaction;
 
-    window.dispatchEvent(event);
+          // Update transaction detail table
+          const rows = mapTransactionToRows(response.transaction);
+          this.dataSource.data = rows;
 
-    this.currentTransaction.status = 'Processed';
+          // Update global balance
+          this.balanceService.setBalance(response.balance);
 
-    this.transactionService.getTransactions().subscribe((transactions) => {
-      this.balanceService.updateBalance(transactions);
-    });
+          // Emit custom event for shell
+          const event = new CustomEvent('transferConfirmed', {
+            detail: {
+              concept: this.currentTransaction.concept,
+            },
+            bubbles: true,
+            composed: true,
+          });
+          window.dispatchEvent(event);
+        },
+      });
+  }
+
+  deleteTransaction(): void {
+    if (!this.currentTransaction) return;
+
+    if (!confirm('¿Estás seguro de que quieres eliminar esta transacción?')) {
+      return;
+    }
+
+    this.transactionService
+      .deleteTransaction(this.currentTransaction.id)
+      .subscribe({
+        next: (response) => {
+          // Update global balance
+          this.balanceService.setBalance(response.balance);
+        },
+      });
   }
 }

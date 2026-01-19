@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { PageEvent } from '@angular/material/paginator';
 import { BalanceService, Transaction } from '@shared-lib';
 import { TransactionService } from 'src/app/core/services/transaction.service';
 
@@ -18,16 +19,38 @@ export class TransactionListComponent implements OnInit {
     'status',
   ];
 
+  currentPage = 1;
+  limit = 5;
+  totalPages = 0;
+  total = 0;
+
   constructor(
     private transactionService: TransactionService,
-    private balanceService: BalanceService
+    private balanceService: BalanceService,
   ) {}
 
   ngOnInit(): void {
-    this.transactionService.getTransactions().subscribe((data) => {
-      this.dataSource = data;
+    this.loadPage(1);
+  }
 
-      this.balanceService.updateBalance(data);
+  loadPage(page: number): void {
+    this.transactionService.getTransactions(page, this.limit).subscribe({
+      next: (response) => {
+        this.dataSource = response.data;
+        this.currentPage = response.page;
+        this.totalPages = response.totalPages;
+        this.total = response.total;
+
+        this.balanceService.setBalance(response.balance);
+      },
+      error: (err) => {
+        console.error('Error loading transactions', err);
+      },
     });
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.limit = event.pageSize;
+    this.loadPage(event.pageIndex + 1);
   }
 }

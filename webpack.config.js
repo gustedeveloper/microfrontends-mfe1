@@ -7,7 +7,6 @@ module.exports = withModuleFederationPlugin({
   name: "mfe1",
 
   exposes: {
-    "./Module": "./src/app/transactions/transactions.module.ts",
     "./Routes": "./src/app/transactions/transactions-routing.module.ts",
   },
 

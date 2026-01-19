@@ -7,7 +7,7 @@
       <ng-container matColumnDef="date">
         <th mat-header-cell *matHeaderCellDef>Fecha</th>
         <td mat-cell *matCellDef="let transaction">
-          {{ transaction.date | date : "dd/MM/yyyy" }}
+          {{ transaction.date | date: "dd/MM/yyyy" }}
         </td>
       </ng-container>
 
@@ -32,7 +32,7 @@
           *matCellDef="let transaction"
           [ngStyle]="{ color: transaction.amount < 0 ? 'red' : 'green' }"
         >
-          {{ transaction.amount | currency : "EUR" }}
+          {{ transaction.amount | currency: "EUR" }}
         </td>
       </ng-container>
 
@@ -42,7 +42,7 @@
           mat-cell
           *matCellDef="let transaction"
           [ngStyle]="{
-            color: transaction.status === 'Pending' ? 'orange' : 'blue'
+            color: transaction.status === 'Pending' ? 'orange' : 'blue',
           }"
         >
           {{ transaction.status }}
@@ -57,5 +57,13 @@
         class="clickable-row"
       ></tr>
     </table>
+    <mat-paginator
+      [length]="total"
+      [pageSize]="limit"
+      [pageIndex]="currentPage - 1"
+      (page)="onPageChange($event)"
+      [pageSizeOptions]="[5, 10, 20]"
+    >
+    </mat-paginator>
   </section>
 </main>
