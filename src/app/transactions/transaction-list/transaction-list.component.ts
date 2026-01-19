@@ -49,8 +49,15 @@ export class TransactionListComponent implements OnInit {
     });
   }
 
-  onPageChange(event: PageEvent): void {
-    this.limit = event.pageSize;
-    this.loadPage(event.pageIndex + 1);
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.loadPage(this.currentPage + 1);
+    }
+  }
+
+  prevPage(): void {
+    if (this.currentPage > 1) {
+      this.loadPage(this.currentPage - 1);
+    }
   }
 }

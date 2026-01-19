@@ -57,12 +57,27 @@
         class="clickable-row"
       ></tr>
     </table>
-    <mat-paginator
-      [length]="total"
-      [pageSize]="limit"
-      [pageIndex]="currentPage - 1"
-      (page)="onPageChange($event)"
-    >
-    </mat-paginator>
+    <mat-divider></mat-divider>
+    <div class="pagination-controls">
+      <button
+        mat-raised-button
+        (click)="prevPage()"
+        [disabled]="currentPage === 1"
+      >
+        Anterior
+      </button>
+
+      <span class="page-info">
+        Página {{ currentPage }} de {{ totalPages }}
+      </span>
+
+      <button
+        mat-raised-button
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages"
+      >
+        Siguiente
+      </button>
+    </div>
   </section>
 </main>
