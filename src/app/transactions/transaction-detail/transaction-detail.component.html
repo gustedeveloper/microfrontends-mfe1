@@ -17,11 +17,11 @@
         <td mat-cell *matCellDef="let row">
           <ng-container [ngSwitch]="row.type">
             <span *ngSwitchCase="'currency'">{{
-              row.value | currency : "EUR"
+              row.value | currency: "EUR"
             }}</span>
 
             <span *ngSwitchCase="'date'">
-              {{ row.value | date : "fullDate" }}</span
+              {{ row.value | date: "fullDate" }}</span
             >
 
             <span *ngSwitchCase="'text'">{{ row.value }}</span>
@@ -41,7 +41,9 @@
       >
         ✓ Confirmar Transferencia
       </button>
-      <button (click)="deleteTransaction()">Eliminar operación</button>
+      <button mat-raised-button (click)="deleteTransaction()">
+        Eliminar operación
+      </button>
     </div>
   </section>
 </main>
