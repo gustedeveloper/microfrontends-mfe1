@@ -12,12 +12,18 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDividerModule } from '@angular/material/divider';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
+import { TransactionDialogComponent } from '../shared/transaction-dialog/transaction-dialog.component';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
     TransactionListComponent,
     TransactionDetailComponent,
     TransactionErrorComponent,
+    TransactionDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -30,6 +36,11 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatDividerModule,
     ReactiveFormsModule,
     MatDialogModule,
+    ReactiveFormsModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    BrowserAnimationsModule,
   ],
   providers: [],
 })
