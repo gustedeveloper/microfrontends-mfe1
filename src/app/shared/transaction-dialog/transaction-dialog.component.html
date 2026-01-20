@@ -1,0 +1,82 @@
+<h2 mat-dialog-title>
+  {{ isEditMode ? "Editar Transacción" : "Nueva Transacción" }}
+</h2>
+
+<div mat-dialog-content>
+  <form [formGroup]="transactionForm">
+    <!-- ID (solo visible en modo crear) -->
+    <mat-form-field appearance="outline" *ngIf="!isEditMode">
+      <mat-label>ID</mat-label>
+      <input matInput formControlName="id" readonly />
+    </mat-form-field>
+
+    <!-- Fecha -->
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha</mat-label>
+      <input matInput type="date" formControlName="date" />
+      <mat-error *ngIf="transactionForm.get('date')?.hasError('required')">
+        La fecha es obligatoria
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Concepto -->
+    <mat-form-field appearance="outline">
+      <mat-label>Concepto</mat-label>
+      <input matInput formControlName="concept" />
+      <mat-error *ngIf="transactionForm.get('concept')?.hasError('required')">
+        El concepto es obligatorio
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Remitente -->
+    <mat-form-field appearance="outline">
+      <mat-label>Remitente</mat-label>
+      <input matInput formControlName="remitter" />
+      <mat-error *ngIf="transactionForm.get('remitter')?.hasError('required')">
+        El remitente es obligatorio
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Importe -->
+    <mat-form-field appearance="outline">
+      <mat-label>Importe</mat-label>
+      <input matInput type="number" formControlName="amount" />
+      <mat-hint>Usa valores negativos para gastos</mat-hint>
+      <mat-error *ngIf="transactionForm.get('amount')?.hasError('required')">
+        El importe es obligatorio
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Estado -->
+    <mat-form-field appearance="outline">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="Processed">Procesado</mat-option>
+        <mat-option value="Pending">Pendiente</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Destino -->
+    <mat-form-field appearance="outline">
+      <mat-label>Destino</mat-label>
+      <input matInput formControlName="destination" />
+      <mat-error
+        *ngIf="transactionForm.get('destination')?.hasError('required')"
+      >
+        El destino es obligatorio
+      </mat-error>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button (click)="onCancel()">Cancelar</button>
+  <button
+    mat-button
+    color="primary"
+    (click)="onSave()"
+    [disabled]="transactionForm.invalid"
+  >
+    {{ isEditMode ? "Guardar" : "Crear" }}
+  </button>
+</div>

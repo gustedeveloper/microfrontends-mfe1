@@ -10,6 +10,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDividerModule } from '@angular/material/divider';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -26,6 +28,8 @@ import { MatDividerModule } from '@angular/material/divider';
     MatPaginatorModule,
     MatTooltipModule,
     MatDividerModule,
+    ReactiveFormsModule,
+    MatDialogModule,
   ],
   providers: [],
 })

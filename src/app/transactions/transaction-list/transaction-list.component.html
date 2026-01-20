@@ -1,7 +1,21 @@
 <main class="transaction-list">
   <header>
-    <h2>Listado de Operaciones</h2>
+    <h2 class="title">Listado de Operaciones</h2>
   </header>
+  <div class="header-info">
+    <div class="balance-card">
+      <h3>Balance</h3>
+      <p [class.positive]="balance >= 0" [class.negative]="balance < 0">
+        {{ balance | currency: "EUR" }}
+      </p>
+    </div>
+    <div>
+      <button mat-raised-button color="primary" (click)="openCreateDialog()">
+        + Crear transacción
+      </button>
+    </div>
+  </div>
+
   <section class="table-container">
     <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
       <ng-container matColumnDef="date">
@@ -57,6 +71,7 @@
         class="clickable-row"
       ></tr>
     </table>
+
     <mat-divider></mat-divider>
     <div class="pagination-controls">
       <button

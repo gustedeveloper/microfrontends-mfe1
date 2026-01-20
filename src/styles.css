@@ -6,3 +6,9 @@
   box-sizing: border-box;
   font-family: "Montserrat", sans-serif;
 }
+
+.cdk-overlay-container {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+}

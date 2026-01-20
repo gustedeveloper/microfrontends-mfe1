@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { PageEvent } from '@angular/material/paginator';
+import { MatDialog } from '@angular/material/dialog';
 import { BalanceService, Transaction } from '@shared-lib';
 import { TransactionService } from 'src/app/core/services/transaction.service';
+import { TransactionDialogComponent } from 'src/app/shared/transaction-dialog/transaction-dialog.component';
 
 @Component({
   selector: 'app-transaction-list',
@@ -23,10 +24,12 @@ export class TransactionListComponent implements OnInit {
   limit = 5;
   totalPages = 0;
   total = 0;
+  balance: number = 0;
 
   constructor(
     private transactionService: TransactionService,
     private balanceService: BalanceService,
+    private dialog: MatDialog,
   ) {}
 
   ngOnInit(): void {
@@ -59,5 +62,29 @@ export class TransactionListComponent implements OnInit {
     if (this.currentPage > 1) {
       this.loadPage(this.currentPage - 1);
     }
+  }
+
+  openCreateDialog(): void {
+    const dialogRef = this.dialog.open(TransactionDialogComponent, {
+      width: '500px',
+      data: { mode: 'create' },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.createTransaction(result);
+      }
+    });
+  }
+
+  createTransaction(transaction: Transaction): void {
+    this.transactionService.createTransaction(transaction).subscribe({
+      next: (response) => {
+        this.dataSource.push(response.transaction);
+        this.balance = response.balance;
+        this.balanceService.setBalance(response.balance);
+      },
+      error: (err) => console.error(err),
+    });
   }
 }

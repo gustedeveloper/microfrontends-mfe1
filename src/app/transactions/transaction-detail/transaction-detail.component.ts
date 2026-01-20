@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BalanceService, DetailRow, Transaction } from '@shared-lib';
 import { mapTransactionToRows } from 'src/app/core/helpers/transaction.mapper';
 import { TransactionService } from 'src/app/core/services/transaction.service';
+import { TransactionDialogComponent } from 'src/app/shared/transaction-dialog/transaction-dialog.component';
 
 @Component({
   selector: 'app-transaction-detail',
@@ -19,6 +21,7 @@ export class TransactionDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private transactionService: TransactionService,
     private balanceService: BalanceService,
+    private dialog: MatDialog,
   ) {}
 
   ngOnInit(): void {
@@ -78,6 +81,42 @@ export class TransactionDetailComponent implements OnInit {
           });
           window.dispatchEvent(event);
         },
+      });
+  }
+
+  openEditDialog(): void {
+    if (!this.currentTransaction) return;
+
+    const dialogRef = this.dialog.open(TransactionDialogComponent, {
+      width: '600px',
+      data: {
+        mode: 'edit',
+        transaction: { ...this.currentTransaction },
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.updateTransaction(result);
+      }
+    });
+  }
+
+  updateTransaction(data: Partial<Transaction>): void {
+    if (!this.currentTransaction) return;
+
+    this.transactionService
+      .updateTransaction(this.currentTransaction.id, data)
+      .subscribe({
+        next: (response) => {
+          this.currentTransaction = response.transaction;
+
+          const rows = mapTransactionToRows(response.transaction);
+          this.dataSource.data = rows;
+
+          this.balanceService.setBalance(response.balance);
+        },
+        error: (err) => console.error(err),
       });
   }
 

@@ -7,6 +7,12 @@
   min-height: 100vh;
 }
 
+.header-info {
+  width: 700px;
+  display: flex;
+  justify-content: space-between;
+}
+
 .table-container {
   margin-top: 20px;
   background-color: #f5f5f5;
